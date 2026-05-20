@@ -6,7 +6,7 @@ Master script (with **You say** per step): [`../DEMO-MASTER-CHECKLIST.md`](../DE
 
 ## Progress
 
-- [ ] 0 Preflight
+- [ ] 0 Preflight (MCP + `make hooks`)
 - [ ] 1 PRD walkthrough
 - [ ] 2 Plan mode → `docs/architecture/implementation-plan.md`
 - [ ] 3 Draw.io diagrams → `docs/architecture/`
@@ -23,6 +23,9 @@ Master script (with **You say** per step): [`../DEMO-MASTER-CHECKLIST.md`](../DE
 
 ## Before going live
 
+- [ ] `make hooks` (executable `.cursor/hooks/*.sh`, `jq` installed)
+- [ ] Open **demo02/** as workspace root (not parent `cursor/` folder)
+- [ ] Cursor: trust workspace if prompted; View → Output → **Hooks** channel
 - [ ] Reset `frontend/`, `backend/` (beyond stub), `e2e/tests/` 24h before
 - [ ] Keep `docs/` and `.cursor/` as tested from demo01 rehearsal
 - [ ] Rotate GitHub token if ever exposed

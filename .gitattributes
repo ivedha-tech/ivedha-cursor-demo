@@ -1,0 +1,2 @@
+.cursor/hooks/*.sh text eol=lf linguist-generated=false
+.cursor/hooks/*.sh executable

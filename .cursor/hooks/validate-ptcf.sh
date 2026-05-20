@@ -2,6 +2,12 @@
 # Validates PTCF sections (Persona, Task, Context, Format) in user prompts.
 set -euo pipefail
 
+ptcf_strict_enabled() {
+  [[ "${SHOPFLOW_PTCF_STRICT:-}" == "1" ]] && return 0
+  [[ -f "$(dirname "$0")/../ptcf-strict" ]] && return 0
+  return 1
+}
+
 input=$(cat)
 prompt=$(echo "$input" | jq -r '.prompt // .text // .message // empty' 2>/dev/null || true)
 
@@ -29,7 +35,7 @@ fi
 list=$(IFS=,; echo "${missing[*]}")
 msg="PTCF prompt standard: add sections — ${list}. See docs/prompts/ or shared/artifacts/PTCF-prompt-guide.md"
 
-if [[ "${SHOPFLOW_PTCF_STRICT:-}" == "1" ]]; then
+if ptcf_strict_enabled; then
   jq -n \
     --arg m "$msg" \
     '{continue: false, user_message: $m, agent_message: $m}'

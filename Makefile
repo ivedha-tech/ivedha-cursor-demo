@@ -1,4 +1,6 @@
-.PHONY: dev dev-backend dev-frontend test swagger e2e e2e-headed install
+.PHONY: dev dev-backend dev-frontend test swagger e2e e2e-headed install hooks ptcf-strict ptcf-warn ptcf-status
+
+PTCF_FLAG := .cursor/ptcf-strict
 
 dev:
 	@echo "Starting ShopFlow (backend :8080, frontend :5173)..."
@@ -10,7 +12,30 @@ dev-backend:
 dev-frontend:
 	@cd frontend && npm run dev
 
-install:
+hooks:
+	@chmod +x .cursor/hooks/*.sh
+	@test -f .cursor/hooks.json || (echo "Missing .cursor/hooks.json" && exit 1)
+	@command -v jq >/dev/null || (echo "Install jq for Cursor hooks (brew install jq)" && exit 1)
+	@echo "Cursor hooks ready (.cursor/hooks.json + executable scripts)"
+
+ptcf-strict: hooks
+	@touch $(PTCF_FLAG)
+	@echo "PTCF strict mode ON — prompts 80+ chars without Persona/Task/Context/Format are blocked."
+
+ptcf-warn: hooks
+	@rm -f $(PTCF_FLAG)
+	@echo "PTCF warn mode ON — missing sections get a reminder only (default)."
+
+ptcf-status:
+	@if [ -f $(PTCF_FLAG) ]; then \
+		echo "PTCF mode: strict (make ptcf-warn to disable)"; \
+	elif [ "$${SHOPFLOW_PTCF_STRICT:-}" = "1" ]; then \
+		echo "PTCF mode: strict (SHOPFLOW_PTCF_STRICT=1 in Cursor env)"; \
+	else \
+		echo "PTCF mode: warn (default; make ptcf-strict for workshop)"; \
+	fi
+
+install: hooks
 	@cd frontend && npm install
 	@cd e2e && npm install
 	@cd e2e && npx playwright install chromium

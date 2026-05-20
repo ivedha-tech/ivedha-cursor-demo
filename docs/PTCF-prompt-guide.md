@@ -54,5 +54,7 @@ Paste prompts from `docs/prompts/` — they are pre-written with PTCF. For ad-ho
 
 ## Hook behavior
 
-- **Warn mode (default):** Missing sections → `permission: ask` with a reminder to add PTCF
-- Set `SHOPFLOW_PTCF_STRICT=1` in the environment to hard-block (optional, for team workshops)
+- **Warn mode (default):** Missing sections → reminder; prompt still sends
+- **Strict mode:** `make ptcf-strict` creates `.cursor/ptcf-strict` and blocks non-PTCF prompts (80+ chars)
+- **Back to warn:** `make ptcf-warn` or `make ptcf-status` to check current mode
+- Alternatively set `SHOPFLOW_PTCF_STRICT=1` in the environment Cursor was launched from
