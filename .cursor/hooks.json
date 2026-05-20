@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": ".cursor/hooks/validate-ptcf.sh",
+        "matcher": "UserPromptSubmit"
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": ".cursor/hooks/session-context.sh"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": ".cursor/hooks/post-format.sh",
+        "matcher": "Write|TabWrite"
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": ".cursor/hooks/github-guard.sh",
+        "matcher": "github|GitHub"
+      }
+    ]
+  }
+}

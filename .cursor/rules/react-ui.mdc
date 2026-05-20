@@ -1,0 +1,12 @@
+---
+description: ShopFlow React UI patterns
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# React UI
+
+- Use `data-testid` on buttons, links, inputs, and cards used in E2E flows
+- Do not call `fetch` directly in presentational components — use `frontend/src/lib/api.ts` or feature hooks
+- Handle loading, empty, and error states for every async view
+- Keep each PRD epic in its own feature folder under `frontend/src/features/`

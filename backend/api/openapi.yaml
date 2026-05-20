@@ -1,0 +1,126 @@
+openapi: 3.0.3
+info:
+  title: ShopFlow API
+  description: Ecommerce demo API for Cursor live demo
+  version: 0.1.0
+servers:
+  - url: http://localhost:8080
+    description: Local development
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: health
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /api/v1/products:
+    get:
+      summary: List products
+      operationId: listProducts
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Search by name
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  products:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Product"
+  /api/v1/products/{id}:
+    get:
+      summary: Get product by ID
+      operationId: getProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/v1/cart:
+    get:
+      summary: Get cart
+      operationId: getCart
+      responses:
+        "200":
+          description: Cart
+  /api/v1/cart/items:
+    post:
+      summary: Add item to cart
+      operationId: addCartItem
+      responses:
+        "200":
+          description: Updated cart
+  /api/v1/orders:
+    get:
+      summary: List orders for session
+      operationId: listOrders
+      responses:
+        "200":
+          description: Order list
+    post:
+      summary: Create order (checkout)
+      operationId: createOrder
+      responses:
+        "201":
+          description: Order created
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+          format: float
+        imageUrl:
+          type: string
+        category:
+          type: string
+        stock:
+          type: integer
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string

@@ -1,0 +1,15 @@
+# Optional: use for a "production-ish" beat. v0.1 demo works without this.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: shopflow
+      POSTGRES_PASSWORD: shopflow
+      POSTGRES_DB: shopflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - shopflow_pg:/var/lib/postgresql/data
+
+volumes:
+  shopflow_pg:

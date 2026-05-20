@@ -1,0 +1,12 @@
+---
+description: ShopFlow API contracts — prefix, errors, OpenAPI
+alwaysApply: true
+---
+
+# API contracts
+
+- All REST routes under `/api/v1`
+- Health check at `GET /health` (no version prefix)
+- Error responses: `{"error":{"code":"string","message":"string"}}`
+- Success responses: JSON objects or arrays; use consistent field naming documented in `backend/api/openapi.yaml`
+- Update OpenAPI when adding or changing endpoints; run `make swagger` to verify docs
