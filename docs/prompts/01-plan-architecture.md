@@ -19,7 +19,7 @@ Cover:
 ## Context
 
 @docs/prd/PRD.md
-@shared/artifacts/architecture-brief.md
+@docs/architecture/architecture-brief.md
 
 Constraints:
 

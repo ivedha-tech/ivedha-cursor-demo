@@ -11,4 +11,4 @@ Store Draw.io exports, Mermaid sources, and the implementation plan here.
 | `system-context.*` | C4 / context diagram from Draw.io MCP |
 | `cart-checkout-sequence.*` | Sequence diagram for E3–E4 |
 
-See `shared/artifacts/architecture-brief.md` for reference content.
+See [`architecture-brief.md`](architecture-brief.md) for reference content.

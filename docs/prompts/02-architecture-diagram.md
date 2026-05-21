@@ -17,7 +17,7 @@ If Draw.io MCP is unavailable, write Mermaid equivalents to `docs/architecture/s
 
 @docs/prd/PRD.md
 @docs/architecture/implementation-plan.md
-@shared/artifacts/architecture-brief.md
+@docs/architecture/architecture-brief.md
 
 Stack: React (Vite), Go (chi), session cart, in-memory/SQLite.
 

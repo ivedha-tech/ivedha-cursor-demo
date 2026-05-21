@@ -13,12 +13,6 @@ Two diagrams for comparing traditional delivery vs Cursor-augmented delivery in 
 2. **File → Open** → select the `.drawio` file
 3. Or in Cursor: use **Draw.io MCP** and reference these files under `docs/architecture/`
 
-## Copy into a demo folder
-
-```bash
-cp shared/artifacts/architecture/sdlc-*.drawio demo02/docs/architecture/
-```
-
 ## Side-by-side talking points
 
 **Traditional:** Humans own every step; feedback loops from testing back to coding are manual and slow.

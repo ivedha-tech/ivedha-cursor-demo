@@ -33,7 +33,7 @@ if [[ ${#missing[@]} -eq 0 ]]; then
 fi
 
 list=$(IFS=,; echo "${missing[*]}")
-msg="PTCF prompt standard: add sections — ${list}. See docs/prompts/ or shared/artifacts/PTCF-prompt-guide.md"
+msg="PTCF prompt standard: add sections — ${list}. See docs/prompts/ or docs/PTCF-prompt-guide.md"
 
 if ptcf_strict_enabled; then
   jq -n \

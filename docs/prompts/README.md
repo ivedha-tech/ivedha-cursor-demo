@@ -16,4 +16,4 @@ Copy-paste these into Cursor Agent or Plan mode. All feature prompts use **PTCF*
 | `features/e4-checkout.md` | Epic E4 |
 | `features/e5-orders.md` | Epic E5 |
 
-Guide: `../../shared/artifacts/PTCF-prompt-guide.md`
+Guide: [`../PTCF-prompt-guide.md`](../PTCF-prompt-guide.md)

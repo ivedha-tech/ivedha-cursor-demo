@@ -2,7 +2,7 @@
 
 **Purpose:** Fresh demo — build app live; audience follows PRD → Plan → ship.
 
-Master script (with **You say** per step): [`../DEMO-MASTER-CHECKLIST.md`](../DEMO-MASTER-CHECKLIST.md)
+Full walkthrough and talking points: [`README.md`](README.md)
 
 ## Progress
 
@@ -23,11 +23,12 @@ Master script (with **You say** per step): [`../DEMO-MASTER-CHECKLIST.md`](../DE
 
 ## Before going live
 
+- [ ] Copy MCP config: merge [`docs/cursor-mcp.example.json`](docs/cursor-mcp.example.json) into `~/.cursor/mcp.json` (see [`docs/MCP-PREFLIGHT.md`](docs/MCP-PREFLIGHT.md)); add your GitHub PAT locally
 - [ ] `make hooks` (executable `.cursor/hooks/*.sh`, `jq` installed)
 - [ ] Open **demo02/** as workspace root (not parent `cursor/` folder)
 - [ ] Cursor: trust workspace if prompted; View → Output → **Hooks** channel
 - [ ] Reset `frontend/`, `backend/` (beyond stub), `e2e/tests/` 24h before
-- [ ] Keep `docs/` and `.cursor/` as tested from demo01 rehearsal
+- [ ] Keep `docs/` and `.cursor/` as tested in a full dry run
 - [ ] Rotate GitHub token if ever exposed
 
 ## Notes
