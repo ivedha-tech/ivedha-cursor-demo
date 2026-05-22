@@ -9,9 +9,14 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/shopflow/demo/internal/handlers"
+	"github.com/shopflow/demo/internal/store"
 )
 
-func main() {
+func newRouter() chi.Router {
+	st := store.NewMemoryStore()
+	products := &handlers.ProductsHandler{Store: st}
+
 	r := chi.NewRouter()
 	r.Use(middleware.Logger)
 	r.Use(middleware.Recoverer)
@@ -23,8 +28,14 @@ func main() {
 	})
 
 	r.Route("/api/v1", func(api chi.Router) {
-		// E1–E5 handlers added during feature slices
+		api.Get("/products", products.List)
 	})
+
+	return r
+}
+
+func main() {
+	r := newRouter()
 
 	addr := ":8080"
 	if p := os.Getenv("PORT"); p != "" {

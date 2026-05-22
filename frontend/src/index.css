@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header {
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+header nav {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+header nav a {
+  text-decoration: none;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+header .brand {
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.placeholder {
+  padding: 2rem;
+  background: #fff;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  text-align: center;
+  color: #666;
+}
+
+.catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.catalog-header h1 {
+  margin: 0;
+}
+
+.search-label {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.search-label input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-card a {
+  display: block;
+  padding: 0.75rem;
+  text-decoration: none;
+}
+
+.product-card a:hover h2 {
+  text-decoration: underline;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+}
+
+.product-card h2 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.product-card__category {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.product-card__price {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+.empty-state,
+.status-message {
+  padding: 2rem;
+  text-align: center;
+  color: #666;
+}
+
+.status-message--error {
+  color: #b00020;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
